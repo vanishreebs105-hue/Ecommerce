@@ -1,24 +1,1899 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Ecommerce</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VANI &amp; CO. | Online Store</title>
+
+<style>
+:root{
+--ink:#202823;
+--muted:#626d63;
+--green:#214a39;
+--green2:#16392b;
+--cream:#f5f2ea;
+--line:#e4e6df;
+--white:#fff;
+--gold:#a46d25;
+--shadow:0 16px 50px #182b2114;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+color:var(--ink);
+background:#fdfdfb;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+outline:3px solid #bb8b47;
+outline-offset:3px;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.wrap{
+max-width:1220px;
+margin:auto;
+padding:0 28px;
+}
+
+.announcement{
+background:var(--green2);
+color:#f8f6ed;
+text-align:center;
+font-size:12px;
+letter-spacing:.07em;
+padding:9px 15px;
+}
+
+.header{
+position:sticky;
+top:0;
+background:#fdfdfbf5;
+backdrop-filter:blur(12px);
+z-index:5;
+border-bottom:1px solid var(--line);
+}
+
+.nav{
+min-height:77px;
+display:flex;
+align-items:center;
+gap:28px;
+}
+
+.brand{
+font-weight:850;
+font-size:27px;
+letter-spacing:.14em;
+white-space:nowrap;
+line-height:1;
+}
+
+.brand small{
+display:block;
+font-weight:600;
+font-size:9px;
+letter-spacing:.24em;
+color:var(--muted);
+margin-top:8px;
+}
+
+.navlinks{
+display:flex;
+gap:23px;
+font-size:14px;
+font-weight:600;
+white-space:nowrap;
+}
+
+.navlinks a:hover{
+color:var(--green);
+text-decoration:underline;
+}
+
+.search{
+margin-left:auto;
+display:flex;
+align-items:center;
+gap:9px;
+border:1px solid var(--line);
+border-radius:8px;
+padding:10px 13px;
+min-width:150px;
+max-width:265px;
+flex:1;
+background:white;
+}
+
+.search input{
+border:0;
+outline:none;
+width:100%;
+min-width:0;
+background:none;
+}
+
+.search input:focus-visible{outline:none}
+
+.iconbtn{
+background:transparent;
+border:0;
+padding:8px;
+position:relative;
+display:inline-flex;
+align-items:center;
+gap:6px;
+color:var(--ink);
+border-radius:6px;
+}
+
+.iconbtn:hover{background:var(--cream)}
+
+.iconbtn svg,.search svg{
+width:22px;
+height:22px;
+flex-shrink:0;
+}
+
+.count{
+font-size:11px;
+background:var(--green);
+color:white;
+border-radius:20px;
+min-width:19px;
+height:19px;
+display:grid;
+place-items:center;
+padding:0 5px;
+}
+
+.navicons{display:flex;gap:5px}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+min-height:400px;
+background:#e9e7db;
+border-radius:18px;
+overflow:hidden;
+margin:28px 0 0;
+}
+
+.hero-copy{
+padding:55px 48px;
+align-self:center;
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:.19em;
+font-weight:750;
+text-transform:uppercase;
+color:var(--green);
+}
+
+h1,h2,h3,p{margin:0}
+
+h1{
+font-family:Georgia,serif;
+font-size:clamp(39px,5vw,65px);
+line-height:1.04;
+letter-spacing:-.045em;
+font-weight:500;
+margin:16px 0 19px;
+}
+
+h1 em{
+font-weight:400;
+color:var(--green);
+}
+
+.hero-copy p{
+max-width:400px;
+color:#536052;
+font-size:16px;
+}
+
+.primary,.secondary{
+border:1px solid var(--green);
+border-radius:7px;
+padding:12px 19px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+font-weight:700;
+transition:.15s;
+}
+
+.primary{
+background:var(--green);
+color:white;
+}
+
+.primary:hover{
+background:var(--green2);
+transform:translateY(-1px);
+}
+
+.secondary{
+background:transparent;
+color:var(--green);
+}
+
+.secondary:hover{background:#e7eee7}
+
+.hero .primary{
+margin-top:28px;
+padding:15px 23px;
+}
+
+.hero-art{
+position:relative;
+min-height:350px;
+background:#d8d8c8;
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+
+.hero-art>svg{
+width:100%;
+height:100%;
+position:absolute;
+inset:0;
+}
+
+.hero-tag{
+position:absolute;
+bottom:22px;
+right:22px;
+background:#fcfbf1e8;
+padding:10px 16px;
+border-radius:6px;
+font-size:11px;
+letter-spacing:.1em;
+font-weight:700;
+}
+
+.benefits{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+margin:20px 0 38px;
+border:1px solid var(--line);
+border-radius:10px;
+background:white;
+}
+
+.benefit{
+padding:16px 18px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+}
+
+.benefit+.benefit{
+border-left:1px solid var(--line);
+}
+
+.benefit svg{
+width:25px;
+height:25px;
+color:var(--green);
+flex-shrink:0;
+}
+
+.benefit b{display:block;font-size:13px}
+.benefit span{font-size:12px;color:var(--muted)}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:12px;
+margin:0 0 18px;
+}
+
+.section-head h2{
+font-family:Georgia,serif;
+font-weight:500;
+font-size:34px;
+letter-spacing:-.035em;
+line-height:1.2;
+}
+
+.section-head p{
+color:var(--muted);
+margin-top:5px;
+font-size:14px;
+}
+
+.filters{
+display:flex;
+justify-content:space-between;
+gap:12px;
+align-items:center;
+flex-wrap:wrap;
+margin-bottom:19px;
+}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+
+.chip{
+border:1px solid var(--line);
+background:white;
+padding:8px 14px;
+border-radius:30px;
+font-size:13px;
+font-weight:600;
+color:#4c564d;
+}
+
+.chip.active{
+background:var(--green);
+color:white;
+border-color:var(--green);
+}
+
+.chip:hover:not(.active){
+border-color:var(--green);
+}
+
+.sort{
+border:1px solid var(--line);
+border-radius:7px;
+padding:9px 11px;
+background:white;
+color:var(--ink);
+font-size:13px;
+}
+
+.catalog{scroll-margin-top:100px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:18px;
+}
+
+.product{
+background:white;
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden;
+transition:box-shadow .2s,transform .2s;
+display:flex;
+flex-direction:column;
+}
+
+.product:hover{
+box-shadow:var(--shadow);
+transform:translateY(-3px);
+}
+
+.product-image{
+height:218px;
+position:relative;
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+
+.product-image>svg{
+width:100%;
+height:100%;
+}
+
+.tag{
+position:absolute;
+left:10px;
+top:10px;
+background:#fffef9;
+color:var(--green);
+font-size:10px;
+font-weight:800;
+letter-spacing:.03em;
+padding:5px 8px;
+border-radius:4px;
+}
+
+.heart{
+position:absolute;
+right:10px;
+top:10px;
+border:0;
+background:#fffdf9e8;
+border-radius:50%;
+width:34px;
+height:34px;
+display:grid;
+place-items:center;
+color:#37473d;
+}
+
+.heart svg{width:18px;height:18px}
+.heart.saved{color:#bd4852}
+.heart.saved svg{fill:currentColor}
+
+.product-body{
+padding:15px;
+display:flex;
+flex-direction:column;
+flex:1;
+}
+
+.category{
+font-size:10px;
+letter-spacing:.1em;
+text-transform:uppercase;
+color:var(--muted);
+font-weight:650;
+}
+
+.product h3{
+font-size:16px;
+line-height:1.35;
+margin:5px 0;
+font-weight:700;
+}
+
+.rating{
+font-size:12px;
+color:var(--muted);
+margin:2px 0 10px;
+}
+
+.rating strong{
+color:var(--gold);
+font-weight:700;
+}
+
+.price{
+display:flex;
+gap:8px;
+align-items:baseline;
+margin-bottom:13px;
+}
+
+.price strong{font-size:18px}
+.price del{color:#879087;font-size:12px}
+
+.add{
+margin-top:auto;
+width:100%;
+border:1px solid #c9d6cc;
+color:var(--green);
+background:#f7faf6;
+border-radius:6px;
+padding:9px 8px;
+font-size:13px;
+font-weight:700;
+}
+
+.add:hover{
+color:white;
+background:var(--green);
+border-color:var(--green);
+}
+
+.empty{
+padding:45px;
+text-align:center;
+color:var(--muted);
+border:1px dashed var(--line);
+border-radius:12px;
+grid-column:1/-1;
+}
+
+.collection-banner{
+margin:40px 0;
+background:var(--green);
+color:white;
+border-radius:12px;
+padding:30px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.collection-banner h2{
+font-family:Georgia,serif;
+font-size:30px;
+font-weight:500;
+}
+
+.collection-banner p{
+color:#e3eadd;
+margin-top:6px;
+}
+
+.collection-banner a{
+border:1px solid #c9d8c8;
+padding:11px 18px;
+border-radius:6px;
+font-weight:700;
+white-space:nowrap;
+}
+
+.footer{
+background:#1d2d23;
+color:#e5e9df;
+margin-top:42px;
+padding:38px 0 20px;
+}
+
+.footer-main{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:25px;
+}
+
+.footer h3{
+font-size:13px;
+margin-bottom:10px;
+color:white;
+}
+
+.footer p,.footer a{
+font-size:13px;
+color:#c1cbbf;
+}
+
+.footer a{display:block;margin:6px 0}
+
+.footer .brand{
+font-size:24px;
+color:white;
+margin-bottom:14px;
+}
+
+.footer-bottom{
+border-top:1px solid #ffffff22;
+margin-top:25px;
+padding-top:16px;
+font-size:12px;
+color:#bcc8bc;
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#14281e70;
+z-index:20;
+display:none;
+}
+
+.overlay.open{display:block}
+
+.drawer{
+position:absolute;
+right:0;
+top:0;
+bottom:0;
+width:min(440px,100%);
+background:#fff;
+display:flex;
+flex-direction:column;
+box-shadow:-10px 0 55px #0002;
+}
+
+.drawer-header{
+padding:20px 24px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--line);
+}
+
+.drawer-header h2{font-size:23px}
+
+.drawer-body{
+padding:18px 24px;
+overflow:auto;
+flex:1;
+}
+
+.cart-row{
+display:grid;
+grid-template-columns:72px 1fr auto;
+gap:12px;
+padding:14px 0;
+border-bottom:1px solid var(--line);
+align-items:center;
+}
+
+.cart-thumb{
+height:72px;
+border-radius:7px;
+overflow:hidden;
+}
+
+.cart-thumb svg{width:100%;height:100%}
+.cart-row h3{font-size:14px}
+.cart-row p{font-size:13px;color:var(--muted)}
+
+.qty{
+display:inline-flex;
+align-items:center;
+border:1px solid var(--line);
+border-radius:5px;
+margin-top:6px;
+}
+
+.qty button{
+background:white;
+border:0;
+width:28px;
+height:28px;
+color:var(--ink);
+}
+
+.qty span{
+min-width:25px;
+text-align:center;
+font-size:13px;
+}
+
+.remove{
+border:0;
+background:none;
+color:#8b4c48;
+font-size:12px;
+padding:5px 0;
+display:block;
+margin-left:auto;
+}
+
+.drawer-footer{
+padding:20px 24px;
+border-top:1px solid var(--line);
+}
+
+.total-line{
+display:flex;
+justify-content:space-between;
+margin:7px 0;
+color:var(--muted);
+font-size:14px;
+}
+
+.grand{
+font-size:19px;
+font-weight:800;
+color:var(--ink);
+border-top:1px solid var(--line);
+padding-top:10px;
+margin-top:13px;
+}
+
+.drawer-footer .primary{
+width:100%;
+margin-top:13px;
+}
+
+.fine{
+font-size:12px;
+color:var(--muted);
+margin:9px 0;
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translate(-50%,20px);
+opacity:0;
+pointer-events:none;
+background:var(--green2);
+color:white;
+padding:12px 20px;
+border-radius:8px;
+z-index:50;
+transition:.2s;
+box-shadow:var(--shadow);
+max-width:90%;
+text-align:center;
+}
+
+.toast.show{
+opacity:1;
+transform:translate(-50%,0);
+}
+
+dialog{
+border:1px solid var(--line);
+border-radius:15px;
+max-width:min(440px,92vw);
+width:100%;
+padding:28px;
+box-shadow:var(--shadow);
+color:var(--ink);
+}
+
+dialog::backdrop{background:#14281e90}
+dialog h2{font-size:25px;margin-bottom:10px}
+dialog p{color:var(--muted);margin-bottom:12px}
+
+dialog .primary,dialog .secondary{
+width:100%;
+margin-top:10px;
+}
+
+.order-icon{
+width:54px;
+height:54px;
+border-radius:50%;
+background:#e4efe5;
+color:var(--green);
+display:grid;
+place-items:center;
+font-size:27px;
+margin-bottom:14px;
+}
+
+#resultsCount{
+font-size:13px;
+color:var(--muted);
+margin-bottom:12px;
+}
+
+body.lock{overflow:hidden}
+
+@media(max-width:960px){
+.navlinks{display:none}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-copy{padding:35px}
+.product-image{height:190px}
+}
+
+@media(max-width:650px){
+
+.wrap{padding:0 15px}
+.announcement{font-size:10px}
+
+.nav{
+gap:9px;
+flex-wrap:wrap;
+min-height:0;
+padding-top:15px;
+padding-bottom:13px;
+}
+
+.brand{font-size:22px}
+.brand small{font-size:8px}
+.navicons{margin-left:auto}
+
+.search{
+order:3;
+min-width:100%;
+max-width:none;
+padding:8px 11px;
+}
+
+.hero{
+grid-template-columns:1fr;
+margin-top:15px;
+}
+
+.hero-copy{padding:29px 23px}
+.hero-art{min-height:240px}
+
+.benefits{
+grid-template-columns:1fr;
+margin-bottom:27px;
+}
+
+.benefit{
+justify-content:flex-start;
+padding:11px 15px;
+}
+
+.benefit+.benefit{
+border-left:0;
+border-top:1px solid var(--line);
+}
+
+.section-head h2{font-size:29px}
+
+.grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.product-image{height:155px}
+.product-body{padding:10px}
+.product h3{font-size:14px}
+.price strong{font-size:15px}
+.price del{font-size:11px}
+.tag{font-size:9px;padding:4px 6px}
+.heart{width:30px;height:30px}
+
+.collection-banner{
+padding:22px;
+display:block;
+}
+
+.collection-banner a{
+display:inline-flex;
+margin-top:15px;
+}
+
+.footer-main{grid-template-columns:1fr 1fr}
+.footer-main>div:first-child{grid-column:1/-1}
+.catalog{scroll-margin-top:145px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
 </head>
+
 <body>
 
-<h1>Shop by Category</h1>
-
-<div class="categories">
-  <div onclick="goToCategory('electronics')">Electronics</div>
-  <div onclick="goToCategory('clothing')">Clothing</div>
-  <div onclick="goToCategory('accessories')">Accessories</div>
+<div class="announcement">
+VANI &amp; CO. · Complimentary demo delivery on orders above ₹1,999
 </div>
 
+<header class="header">
+
+<div class="wrap nav">
+
+<a href="#home" class="brand">
+VANI &amp; CO.
+<small>EST. 2026 · ONLINE STORE</small>
+</a>
+
+<nav class="navlinks">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+</nav>
+
+<label class="search" aria-label="Search products">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 5 5"/>
+</svg>
+
+<input id="search" type="search" placeholder="Search products…">
+
+</label>
+
+<div class="navicons">
+
+<button class="iconbtn" id="wishlistBtn" title="Wishlist">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+<path d="M20.8 8.7c0 4-8.8 10-8.8 10S3.2 12.7 3.2 8.7a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/>
+</svg>
+
+<span class="count" id="wishCount">0</span>
+
+</button>
+
+<button class="iconbtn" id="cartBtn" title="Shopping bag">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+<path d="M5 8h14l1 13H4L5 8Z"/>
+<path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+</svg>
+
+<span class="count" id="cartCount">0</span>
+
+</button>
+
+</div>
+</div>
+</header>
+
+<main class="wrap" id="home">
+
+<section class="hero">
+
+<div class="hero-copy">
+
+<div class="eyebrow">
+The everyday collection / 01
+</div>
+
+<h1>Good finds.<br><em>Better days.</em></h1>
+
+<p>
+Thoughtfully curated essentials for the way you live.
+Discover modern style, smart technology and little
+things that make a difference.
+</p>
+
+<a class="primary" href="#shop">
+Explore the collection ↗
+</a>
+
+</div>
+
+<div class="hero-art" id="heroArt">
+<span class="hero-tag">THE EVERYDAY COLLECTION</span>
+</div>
+
+</section>
+
+<div class="benefits">
+
+<div class="benefit">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M2 5h13v13H2zM15 10h4l3 4v4h-7"/>
+<circle cx="6" cy="19" r="2" fill="white"/>
+<circle cx="18" cy="19" r="2" fill="white"/>
+</svg>
+
+<div>
+<b>Easy delivery</b>
+<span>Free demo shipping over ₹1,999</span>
+</div>
+
+</div>
+
+<div class="benefit">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/>
+<path d="m8 12 3 3 5-6"/>
+</svg>
+
+<div>
+<b>Safe demo checkout</b>
+<span>No payment information collected</span>
+</div>
+
+</div>
+
+<div class="benefit">
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M5 11a7 7 0 1 1 2 5M5 5v6h6"/>
+</svg>
+
+<div>
+<b>Shop at your pace</b>
+<span>Your bag is saved on this device</span>
+</div>
+
+</div>
+</div>
+
+<section class="catalog" id="shop">
+
+<div class="section-head">
+
+<div>
+<div class="eyebrow">Curated for you</div>
+<h2 id="sectionTitle">Discover our collection</h2>
+<p>Find your next everyday favourite.</p>
+</div>
+
+<button id="resetBtn" class="secondary" hidden>
+View all
+</button>
+
+</div>
+
+<div class="filters">
+
+<div class="chips" id="chips"></div>
+
+<label>
+
+<span class="fine">Sort by </span>
+
+<select class="sort" id="sort">
+
+<option value="featured">Featured</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+<option value="rating">Top rated</option>
+
+</select>
+
+</label>
+
+</div>
+
+<div id="resultsCount" aria-live="polite"></div>
+
+<div class="grid" id="products"></div>
+
+</section>
+
+<section class="collection-banner">
+
+<div>
+
+<div class="eyebrow" style="color:#c9d9c4">
+Designed for everyday life
+</div>
+
+<h2>Discover something worth keeping.</h2>
+
+<p>
+From timeless accessories to smart essentials,
+find your favourites in one place.
+</p>
+
+</div>
+
+<a href="#shop" id="browseAll">
+Browse all products ↗
+</a>
+
+</section>
+
+</main>
+
+<footer class="footer" id="about">
+
+<div class="wrap">
+
+<div class="footer-main">
+
+<div>
+
+<div class="brand">VANI &amp; CO.</div>
+
+<p>
+Everyday essentials, thoughtfully presented.
+A frontend e-commerce project built to demonstrate
+a complete shopping experience.
+</p>
+
+</div>
+
+<div>
+
+<h3>Explore</h3>
+
+<a href="#shop">All products</a>
+<a href="#shop" id="footerWishlist">Wishlist</a>
+<a href="#home">Back to top</a>
+
+</div>
+
+<div>
+
+<h3>About this store</h3>
+
+<p>
+Portfolio demonstration only. Products, prices,
+reviews and orders are sample data.
+</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© <span id="year"></span> Vani &amp; Co.
+</span>
+
+<span>
+Made for the web · No real purchases or payments
+</span>
+
+</div>
+
+</div>
+
+</footer>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+
+<aside class="drawer" role="dialog" aria-modal="true">
+
+<div class="drawer-header">
+
+<h2>Your shopping bag</h2>
+
+<button class="iconbtn" id="closeCart" aria-label="Close bag">
+✕
+</button>
+
+</div>
+
+<div class="drawer-body" id="cartItems"></div>
+
+<div class="drawer-footer" id="cartFooter"></div>
+
+</aside>
+
+</div>
+
+<dialog id="checkout">
+<div id="checkoutBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-function goToCategory(category) {
-  localStorage.setItem("category", category);
-  window.location.href = "products.html";
+'use strict';
+
+const $ = id => document.getElementById(id);
+const P = [
+
+{id:1,name:'Studio Wireless Headphones',cat:'Electronics',price:3499,old:4999,rating:4.8,reviews:124,tag:'BESTSELLER',art:'headphones',bg:'#e5e7e0',color:'#344c43'},
+
+{id:2,name:'Everyday Canvas Tote',cat:'Fashion',price:1299,old:1799,rating:4.7,reviews:86,tag:'NEW',art:'bag',bg:'#eee3d4',color:'#a47950'},
+
+{id:3,name:'Minimalist Classic Watch',cat:'Fashion',price:2499,old:3299,rating:4.9,reviews:63,tag:'TOP RATED',art:'watch',bg:'#e4e4dd',color:'#5d7768'},
+
+{id:4,name:'Cloud Everyday Sneakers',cat:'Fashion',price:2899,old:3999,rating:4.6,reviews:112,tag:'27% OFF',art:'shoe',bg:'#e9e5dd',color:'#c0a991'},
+
+{id:5,name:'Botanical Daily Cleanser',cat:'Beauty',price:699,old:899,rating:4.7,reviews:54,tag:'',art:'bottle',bg:'#e4eadb',color:'#597955'},
+
+{id:6,name:'Pocket Bluetooth Speaker',cat:'Electronics',price:1799,old:2499,rating:4.5,reviews:91,tag:'',art:'speaker',bg:'#e2e6e8',color:'#354d61'},
+
+{id:7,name:'Sculpted Table Lamp',cat:'Home & Living',price:2199,old:2999,rating:4.8,reviews:38,tag:'NEW',art:'lamp',bg:'#eee7dc',color:'#ae7951'},
+
+{id:8,name:'Signature Eau de Parfum',cat:'Beauty',price:1599,old:2099,rating:4.8,reviews:71,tag:'',art:'perfume',bg:'#f0e3e1',color:'#b58378'},
+
+{id:9,name:'Weekend Sunglasses',cat:'Fashion',price:999,old:1399,rating:4.6,reviews:49,tag:'',art:'glasses',bg:'#e5e5d8',color:'#503d30'},
+
+{id:10,name:'Ceramic Everyday Mug',cat:'Home & Living',price:499,old:699,rating:4.7,reviews:32,tag:'',art:'mug',bg:'#e3e9e1',color:'#7b9480'},
+
+{id:11,name:'Essential Cotton Tee',cat:'Fashion',price:799,old:1099,rating:4.5,reviews:103,tag:'',art:'shirt',bg:'#eee8e0',color:'#9c9c7d'},
+
+{id:12,name:'Compact Digital Camera',cat:'Electronics',price:5999,old:7499,rating:4.8,reviews:45,tag:'',art:'camera',bg:'#e5e3de',color:'#4d5250'}
+
+];
+
+const fmt = n => new Intl.NumberFormat('en-IN',{
+style:'currency',
+currency:'INR',
+maximumFractionDigits:0
+}).format(n);
+
+const heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.7c0 4-8.8 10-8.8 10S3.2 12.7 3.2 8.7a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/></svg>';
+
+let serial = 0;
+
+function shape(type,c,g){
+
+let f = `url(#${g})`;
+
+const s = {
+
+headphones:`<path d="M71 125V94a49 49 0 0 1 98 0v31" fill="none" stroke="#20312d" stroke-width="19"/><path d="M72 103V92a48 48 0 0 1 96 0v11" fill="none" stroke="#a5afa3" stroke-width="4"/><rect x="57" y="107" width="39" height="64" rx="17" fill="${f}" stroke="#22372e" stroke-width="2"/><rect x="144" y="107" width="39" height="64" rx="17" fill="${f}" stroke="#22372e" stroke-width="2"/><rect x="81" y="112" width="18" height="54" rx="8" fill="#252c29"/><rect x="141" y="112" width="18" height="54" rx="8" fill="#252c29"/>`,
+
+bag:`<path d="M85 75V58q0-30 35-30t35 30v17" fill="none" stroke="#77533a" stroke-width="11"/><path d="M66 67h108l17 103q2 12-12 12H61q-14 0-12-12Z" fill="${f}" stroke="#8d6b4c" stroke-width="2"/><path d="M64 80h112M70 90l-8 76m108-76 8 76" stroke="#f9e9cb" stroke-opacity=".45" fill="none"/><rect x="104" y="111" width="32" height="22" rx="2" fill="#e1d4b7"/><text x="120" y="125" font-size="7" text-anchor="middle" fill="#5a4937">VANI &amp; CO.</text>`,
+
+watch:`<rect x="98" y="17" width="44" height="175" rx="13" fill="${f}"/><path d="M104 25v160m32-160v160" stroke="#dce5d8" opacity=".5" stroke-dasharray="3 4"/><circle cx="120" cy="104" r="48" fill="#c0b8a0"/><circle cx="120" cy="104" r="42" fill="#263c34"/><circle cx="120" cy="104" r="37" fill="#eef0e7"/><path d="M120 75v6m0 46v6M91 104h6m46 0h6" stroke="#394b40" stroke-width="2"/><path d="m120 104 0-18m0 18 19 8" stroke="#25372d" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="104" r="3" fill="#b48346"/>`,
+
+shoe:`<path d="M41 128q21-9 39-29l15-29q8-13 20 0l26 35q12 13 48 19 20 5 22 22l-2 12H36q-17-7 5-30Z" fill="${f}" stroke="#8b7865" stroke-width="2"/><path d="M29 148q70 5 174 0l8 5-2 13q-2 7-14 8H44q-18-1-15-15Z" fill="#f9f7ec" stroke="#a6a397"/><path d="m97 85 42 17m-49-4 45 15m-52-3 44 14" stroke="#faf7f0" stroke-width="5" stroke-linecap="round"/>`,
+
+bottle:`<rect x="105" y="23" width="30" height="24" rx="3" fill="#314633"/><path d="M120 24V15h31v5h-23v6" stroke="#314633" stroke-width="7" fill="none"/><rect x="78" y="44" width="84" height="137" rx="19" fill="${f}"/><rect x="86" y="83" width="68" height="63" rx="3" fill="#eae8d6"/><text x="120" y="104" font-size="9" font-weight="bold" text-anchor="middle" fill="#324b38">BOTANICAL</text><path d="M120 126q-18-16 0-20 18 4 0 20m0-16v22" fill="none" stroke="#62835d" stroke-width="1.4"/><text x="120" y="139" font-size="6" text-anchor="middle" fill="#324b38">DAILY CLEANSER</text>`,
+
+speaker:`<rect x="56" y="54" width="128" height="107" rx="27" fill="${f}" stroke="#23333c" stroke-width="2"/><rect x="63" y="69" width="114" height="75" rx="18" fill="#263840"/><g fill="#9aa8a5" opacity=".58">${Array.from({length:10},(_,i)=>Array.from({length:6},(_,j)=>`<circle cx="${78+i*9.4}" cy="${83+j*9}" r="1.4"/>`).join('')).join('')}</g><circle cx="105" cy="61" r="2.5" fill="#c4ddd0"/><circle cx="120" cy="61" r="2.5" fill="#c4ddd0"/><circle cx="135" cy="61" r="2.5" fill="#c4ddd0"/>`,
+
+lamp:`<ellipse cx="120" cy="177" rx="45" ry="10" fill="#986847"/><rect x="114" y="85" width="12" height="92" rx="5" fill="${f}"/><path d="M91 37h58l31 69H60Z" fill="#e1c59c" stroke="#b99c79" stroke-width="1.5"/><ellipse cx="120" cy="106" rx="60" ry="7" fill="#b5956c"/><path d="M95 39l-18 65m44-65v65m25-65 18 65" stroke="#f8e6c6" stroke-opacity=".7" fill="none"/>`,
+
+perfume:`<rect x="101" y="28" width="38" height="36" rx="3" fill="#333c38"/><rect x="107" y="59" width="26" height="13" fill="#ad9569"/><rect x="72" y="70" width="96" height="108" rx="14" fill="${f}" stroke="#a26b64" stroke-width="2"/><rect x="80" y="80" width="80" height="89" rx="10" fill="#f0d8cb" opacity=".6"/><rect x="87" y="99" width="66" height="48" rx="2" fill="#fff6e6"/><text x="120" y="118" text-anchor="middle" font-family="Georgia" font-size="11" fill="#63463d">SIGNATURE</text><text x="120" y="132" text-anchor="middle" font-size="7" fill="#63463d">EAU DE PARFUM</text>`,
+
+glasses:`<path d="M33 95 53 73h33m121 22-20-22h-33" fill="none" stroke="#5b4738" stroke-width="8" stroke-linecap="round"/><path d="M35 98q31-14 68 0l-5 28q-4 22-28 22-26 0-32-25Z" fill="${f}" stroke="#3b2a23" stroke-width="5"/><path d="M137 98q37-14 68 0l-3 25q-6 25-32 25-24 0-28-22Z" fill="${f}" stroke="#3b2a23" stroke-width="5"/><path d="M103 104q17-14 34 0" stroke="#3b2a23" stroke-width="6" fill="none"/>`,
+
+mug:`<path d="M156 84h16q25 0 25 23t-31 28h-10" stroke="${c}" stroke-width="15" fill="none"/><path d="M58 68h108l-7 84q-2 25-47 25t-47-25Z" fill="${f}" stroke="#617b66" stroke-width="1.5"/><ellipse cx="112" cy="68" rx="54" ry="13" fill="#d7e0d3"/><ellipse cx="112" cy="68" rx="44" ry="8" fill="#697b66"/><path d="M76 89v51" stroke="#dbe8d8" opacity=".5" stroke-width="4"/>`,
+
+shirt:`<path d="m92 45 11-9q17 16 34 0l11 9 46 23-20 42-25-10v80H91v-80l-25 10-20-42Z" fill="${f}" stroke="#777b60" stroke-width="2"/><path d="M103 36q0 28 17 28t17-28M96 172h48" fill="none" stroke="#6c725c" stroke-width="3"/><path d="M151 78h15v16h-15z" fill="#ffffff22"/>`,
+
+camera:`<rect x="65" y="52" width="43" height="19" rx="5" fill="#373d3b"/><rect x="39" y="67" width="162" height="102" rx="14" fill="${f}" stroke="#2f3433" stroke-width="2"/><rect x="42" y="78" width="156" height="11" fill="#afb3aa"/><circle cx="122" cy="119" r="44" fill="#232b2a" stroke="#8a918b" stroke-width="5"/><circle cx="122" cy="119" r="32" fill="#54625e" stroke="#101a18" stroke-width="7"/><circle cx="122" cy="119" r="17" fill="#142f39"/><ellipse cx="114" cy="109" rx="8" ry="5" fill="#a6c5c8" opacity=".7"/><rect x="164" y="96" width="22" height="12" rx="2" fill="#e5e4d1"/>`
+
+};
+
+return s[type] || '';
+
 }
+
+function art(p){
+
+const g = 'g' + (++serial);
+
+return `<svg viewBox="0 0 240 210" role="img" aria-label="Illustration of ${p.name}" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
+
+<stop stop-color="${p.color}"/>
+<stop offset=".55" stop-color="${p.color}"/>
+<stop offset="1" stop-color="#17271e" stop-opacity=".88"/>
+
+</linearGradient>
+
+<radialGradient id="${g}bg">
+
+<stop stop-color="#fff" stop-opacity=".55"/>
+<stop offset="1" stop-color="${p.bg}" stop-opacity="0"/>
+
+</radialGradient>
+
+</defs>
+
+<path fill="${p.bg}" d="M0 0h240v210H0z"/>
+
+<circle cx="120" cy="91" r="107" fill="url(#${g}bg)"/>
+
+<ellipse cx="120" cy="184" rx="73" ry="8" fill="#27392c" opacity=".12"/>
+
+${shape(p.art,p.color,g)}
+
+</svg>`;
+
+}
+
+function heroArt(){
+
+let g = 'heroG';
+
+$('heroArt').insertAdjacentHTML('afterbegin',`
+
+<svg viewBox="0 0 560 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+
+<defs>
+
+<linearGradient id="${g}" x2="1" y2="1">
+<stop stop-color="#b08c62"/>
+<stop offset="1" stop-color="#71533b"/>
+</linearGradient>
+
+<linearGradient id="heroH" x2="1" y2="1">
+<stop stop-color="#6b8b76"/>
+<stop offset="1" stop-color="#263d31"/>
+</linearGradient>
+
+<linearGradient id="heroB" x2="1" y2="1">
+<stop stop-color="#f4e7cd"/>
+<stop offset="1" stop-color="#c4a77c"/>
+</linearGradient>
+
+</defs>
+
+<path fill="#d6d9cb" d="M0 0h560v430H0z"/>
+
+<circle cx="405" cy="112" r="210" fill="#e6e6d9"/>
+
+<path d="M0 337 560 273v157H0z" fill="#b6b7a3"/>
+
+<path d="m90 344 190-44 173 50-190 58z" fill="#283b2c" opacity=".12"/>
+
+<path d="M77 281h227v89H77z" fill="#b6a48a"/>
+
+<path d="m77 281 71-34 227 0-71 34z" fill="#e7d8b9"/>
+
+<path d="m304 281 71-34v89l-71 34z" fill="#927f65"/>
+
+<g transform="translate(85 66) scale(1.2)">
+${shape('bag','#a47950',g)}
+</g>
+
+<g transform="translate(280 78) scale(.88)">
+${shape('headphones','#344c43','heroH')}
+</g>
+
+<g transform="translate(298 225) scale(.68)">
+${shape('perfume','#b58378','heroB')}
+</g>
+
+<path d="M478 0q-30 56-24 108m0-35q-40-22-62-12 28 25 62 12m-1 2q25-40 56-46-13 36-56 46m4 17q25-8 51 7-25 12-51-7" fill="#72846a" opacity=".8" stroke="#667a60" stroke-width="2"/>
+
+</svg>`);
+
+}
+
+function get(key,fallback){
+
+try{
+return JSON.parse(localStorage.getItem(key)) ?? fallback;
+}catch{
+return fallback;
+}
+
+}
+
+let rawCart = get('vani-co-cart-v1',{});
+let cart = {};
+
+if(rawCart && typeof rawCart === 'object'){
+
+for(const p of P){
+
+let q = Number(rawCart[p.id]);
+
+if(Number.isInteger(q) && q > 0){
+cart[p.id] = Math.min(99,q);
+}
+
+}
+
+}
+
+let rawWish = get('vani-co-wish-v1',[]);
+
+let wish = new Set(
+Array.isArray(rawWish)
+? rawWish.filter(id=>P.some(p=>p.id===id))
+: []
+);
+
+let category = 'All';
+let wishlistOnly = false;
+let toastTimer;
+let lastFocus;
+
+function persist(){
+
+try{
+
+localStorage.setItem(
+'vani-co-cart-v1',
+JSON.stringify(cart)
+);
+
+localStorage.setItem(
+'vani-co-wish-v1',
+JSON.stringify([...wish])
+);
+
+}catch{}
+
+$('cartCount').textContent =
+Object.values(cart).reduce((a,b)=>a+b,0);
+
+$('wishCount').textContent = wish.size;
+
+}
+
+function notify(text){
+
+$('toast').textContent = text;
+
+$('toast').classList.add('show');
+
+clearTimeout(toastTimer);
+
+toastTimer = setTimeout(()=>{
+$('toast').classList.remove('show');
+},2200);
+
+}
+
+function render(){
+
+const q = $('search').value.trim().toLowerCase();
+
+let items = P.filter(p=>
+
+(!wishlistOnly || wish.has(p.id)) &&
+
+(category==='All' || p.cat===category) &&
+
+(`${p.name} ${p.cat}`.toLowerCase().includes(q))
+
+);
+
+const sort = $('sort').value;
+
+if(sort==='low'){
+items.sort((a,b)=>a.price-b.price);
+}
+
+if(sort==='high'){
+items.sort((a,b)=>b.price-a.price);
+}
+
+if(sort==='rating'){
+items.sort((a,b)=>b.rating-a.rating);
+}
+
+$('sectionTitle').textContent = wishlistOnly
+? 'Your wishlist'
+: 'Discover our collection';
+
+$('resetBtn').hidden =
+!wishlistOnly && !q && category==='All';
+
+$('resultsCount').textContent =
+`${items.length} ${items.length===1?'product':'products'}`;
+
+$('chips').innerHTML =
+
+['All','Fashion','Electronics','Beauty','Home & Living']
+
+.map(c=>`
+
+<button class="chip ${c===category?'active':''}"
+data-cat="${c}" aria-pressed="${c===category}">
+
+${c}
+
+</button>
+
+`).join('');
+
+$('products').innerHTML = items.length
+
+? items.map(p=>`
+
+<article class="product">
+
+<div class="product-image">
+
+${art(p)}
+
+${p.tag?`<span class="tag">${p.tag}</span>`:''}
+
+<button class="heart ${wish.has(p.id)?'saved':''}"
+data-wish="${p.id}"
+aria-label="${wish.has(p.id)?'Remove from':'Add to'} wishlist: ${p.name}"
+aria-pressed="${wish.has(p.id)}">
+
+${heart}
+
+</button>
+
+</div>
+
+<div class="product-body">
+
+<span class="category">${p.cat}</span>
+
+<h3>${p.name}</h3>
+
+<div class="rating">
+
+<strong>★ ${p.rating.toFixed(1)}</strong>
+(${p.reviews})
+
+</div>
+
+<div class="price">
+
+<strong>${fmt(p.price)}</strong>
+
+<del>${fmt(p.old)}</del>
+
+</div>
+
+<button class="add" data-add="${p.id}">
++ Add to bag
+</button>
+
+</div>
+
+</article>
+
+`).join('')
+
+: '<div class="empty">No products found. Try another search or category.</div>';
+
+persist();
+
+}
+
+function totals(){
+
+let sub = P.reduce(
+(s,p)=>s+p.price*(cart[p.id]||0),0
+);
+
+let shipping = sub===0 || sub>1999 ? 0 : 79;
+
+return {
+sub,
+shipping,
+total:sub+shipping
+};
+
+}
+
+function renderCart(){
+
+let items = P.filter(p=>cart[p.id]);
+
+$('cartItems').innerHTML = items.length
+
+? items.map(p=>`
+
+<div class="cart-row">
+
+<div class="cart-thumb">
+${art(p)}
+</div>
+
+<div>
+
+<h3>${p.name}</h3>
+
+<p>${fmt(p.price)} each</p>
+
+<div class="qty">
+
+<button data-minus="${p.id}">
+−
+</button>
+
+<span>${cart[p.id]}</span>
+
+<button data-add="${p.id}"
+${cart[p.id]>=99?'disabled':''}>
++
+</button>
+
+</div>
+
+</div>
+
+<div>
+
+<b>${fmt(p.price*cart[p.id])}</b>
+
+<button class="remove" data-remove="${p.id}">
+Remove
+</button>
+
+</div>
+
+</div>
+
+`).join('')
+
+: '<div class="empty">Your bag is empty.<br>Explore the collection to get started.</div>';
+
+const t = totals();
+
+$('cartFooter').innerHTML = `
+
+<div class="total-line">
+
+<span>Subtotal</span>
+
+<b>${fmt(t.sub)}</b>
+
+</div>
+
+<div class="total-line">
+
+<span>Demo delivery</span>
+
+<b>${t.shipping?fmt(t.shipping):'Free'}</b>
+
+</div>
+
+<div class="total-line grand">
+
+<span>Total</span>
+
+<span>${fmt(t.total)}</span>
+
+</div>
+
+<button class="primary" id="checkoutBtn"
+${items.length?'':'disabled'}>
+
+Proceed to demo checkout ↗
+
+</button>
+
+<p class="fine">
+Simulated checkout. No real payment or order.
+</p>
+
+`;
+
+persist();
+
+}
+function openCart(){
+  lastFocus = document.activeElement;
+  renderCart();
+  $('overlay').classList.add('open');
+  $('overlay').setAttribute('aria-hidden','false');
+  document.body.classList.add('lock');
+  $('closeCart').focus();
+}
+
+function closeCart(){
+  $('overlay').classList.remove('open');
+  $('overlay').setAttribute('aria-hidden','true');
+  document.body.classList.remove('lock');
+
+  if(lastFocus && lastFocus.isConnected){
+    lastFocus.focus();
+  }
+}
+
+function reset(){
+  category = 'All';
+  wishlistOnly = false;
+  $('search').value = '';
+  $('sort').value = 'featured';
+  render();
+}
+
+function showWishlist(){
+  reset();
+  wishlistOnly = true;
+  render();
+  $('shop').scrollIntoView({behavior:'smooth'});
+}
+
+function checkout(){
+  let t = totals();
+
+  if(!t.sub) return;
+
+  closeCart();
+
+  $('checkoutBody').innerHTML = `
+    <div class="eyebrow">Order Review</div>
+    <h2>Ready to check out?</h2>
+
+    <p>Review your simulated order.</p>
+
+    <div class="total-line">
+      <span>Items</span>
+      <b>${Object.values(cart).reduce((a,b)=>a+b,0)}</b>
+    </div>
+
+    <div class="total-line">
+      <span>Subtotal</span>
+      <b>${fmt(t.sub)}</b>
+    </div>
+
+    <div class="total-line">
+      <span>Delivery</span>
+      <b>${fmt(t.shipping)}</b>
+    </div>
+
+    <div class="total-line grand">
+      <span>Total</span>
+      <b>${fmt(t.total)}</b>
+    </div>
+
+    <button class="primary" id="placeOrder">
+      Place Demo Order
+    </button>
+
+    <button class="secondary" id="cancelCheckout">
+      Continue Shopping
+    </button>
+
+    <p class="fine">
+      Demonstration only. No real payment is collected.
+    </p>
+  `;
+
+  $('checkout').showModal();
+}
+
+function confirmOrder(){
+
+  const id = 'VC-' +
+    Date.now().toString(36).slice(-6).toUpperCase();
+
+  cart = {};
+  renderCart();
+
+  $('checkoutBody').innerHTML = `
+    <div class="order-icon">✓</div>
+
+    <h2>Order placed successfully!</h2>
+
+    <p>Thank you for exploring VANI &amp; CO.</p>
+
+    <p>Your demo order reference is:</p>
+
+    <h3>${id}</h3>
+
+    <p>No real order was submitted and no payment was taken.</p>
+
+    <button class="primary" id="finishOrder">
+      Continue Shopping
+    </button>
+  `;
+}
+
+document.addEventListener('click', e => {
+
+  const b = e.target.closest('button');
+
+  if(!b) return;
+
+  if(b.dataset.cat){
+
+    category = b.dataset.cat;
+    render();
+
+  }else if(b.dataset.wish){
+
+    let id = +b.dataset.wish;
+
+    if(wish.has(id)){
+      wish.delete(id);
+      notify('Removed from wishlist');
+    }else{
+      wish.add(id);
+      notify('Saved to wishlist');
+    }
+
+    render();
+
+    let replacement =
+      document.querySelector(`[data-wish="${id}"]`);
+
+    if(replacement) replacement.focus();
+
+  }else if(b.dataset.add){
+
+    let id = +b.dataset.add;
+
+    cart[id] = Math.min(99,(cart[id] || 0) + 1);
+
+    persist();
+
+    if($('overlay').classList.contains('open')){
+      renderCart();
+      document.querySelector(
+        `#cartItems [data-add="${id}"]`
+      )?.focus();
+    }else{
+      notify('Added to your bag');
+    }
+
+  }else if(b.dataset.minus){
+
+    let id = +b.dataset.minus;
+
+    cart[id]--;
+
+    if(cart[id] <= 0){
+      delete cart[id];
+    }
+
+    renderCart();
+
+    (
+      document.querySelector(
+        `#cartItems [data-minus="${id}"]`
+      ) || $('closeCart')
+    ).focus();
+
+  }else if(b.dataset.remove){
+
+    delete cart[+b.dataset.remove];
+
+    renderCart();
+    $('closeCart').focus();
+
+  }else if(b.id === 'checkoutBtn'){
+
+    checkout();
+
+  }else if(b.id === 'placeOrder'){
+
+    confirmOrder();
+
+  }else if(
+    b.id === 'cancelCheckout' ||
+    b.id === 'finishOrder'
+  ){
+
+    $('checkout').close();
+    $('cartBtn').focus();
+
+  }
+
+});
+
+$('search').addEventListener('input', () => {
+  wishlistOnly = false;
+  render();
+});
+
+$('search').addEventListener('keydown', e => {
+  if(e.key === 'Enter'){
+    $('shop').scrollIntoView();
+  }
+});
+
+$('sort').addEventListener('change', render);
+
+$('cartBtn').addEventListener('click', openCart);
+
+$('closeCart').addEventListener('click', closeCart);
+
+$('overlay').addEventListener('click', e => {
+  if(e.target === $('overlay')){
+    closeCart();
+  }
+});
+
+$('wishlistBtn').addEventListener(
+  'click', showWishlist
+);
+
+$('footerWishlist').addEventListener('click', e => {
+  e.preventDefault();
+  showWishlist();
+});
+
+$('resetBtn').addEventListener('click', reset);
+
+$('browseAll').addEventListener('click', reset);
+
+document.addEventListener('keydown', e => {
+
+  if(!$('overlay').classList.contains('open')){
+    return;
+  }
+
+  if(e.key === 'Escape'){
+    closeCart();
+  }
+
+  if(e.key === 'Tab'){
+
+    const f = [
+      ...$('overlay').querySelectorAll(
+        'button:not(:disabled)'
+      )
+    ];
+
+    if(e.shiftKey && document.activeElement === f[0]){
+
+      e.preventDefault();
+      f.at(-1).focus();
+
+    }else if(
+      !e.shiftKey &&
+      document.activeElement === f.at(-1)
+    ){
+
+      e.preventDefault();
+      f[0].focus();
+
+    }
+  }
+
+});
+
+$('year').textContent = new Date().getFullYear();
+
+heroArt();
+render();
+
 </script>
 
 </body>
